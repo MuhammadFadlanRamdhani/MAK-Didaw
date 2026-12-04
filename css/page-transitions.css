@@ -1,0 +1,95 @@
+/* Sistem transisi acak dengan tema liquid glass */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  color: #f0fdf4;
+  background: radial-gradient(circle at 18% 18%, rgba(134,239,172,.7), transparent 28%), radial-gradient(circle at 82% 78%, rgba(103,232,249,.45), transparent 30%), linear-gradient(135deg, #052e16, #14532d 52%, #064e3b);
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+}
+.page-transition-overlay.is-active { opacity: 1; animation: liquidReveal .78s cubic-bezier(.76,0,.18,1) forwards; }
+.page-transition-overlay::before, .page-transition-overlay::after { content: ''; position: absolute; pointer-events: none; }
+.page-transition-overlay::before { width: 42vw; height: 42vw; min-width: 280px; min-height: 280px; border-radius: 50%; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.32); box-shadow: 0 0 90px rgba(134,239,172,.45), inset 0 0 70px rgba(255,255,255,.12); filter: blur(4px); animation: liquidOrb 1.4s ease-in-out infinite alternate; }
+.page-transition-overlay::after { width: 180vw; height: 18vh; border-radius: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); transform: rotate(-28deg) translateX(-70%); filter: blur(4px); animation: liquidShine .9s ease-out .08s forwards; }
+
+.transition-content { position: relative; z-index: 10; display: grid; gap: .45rem; justify-items: center; text-align: center; opacity: 0; transform: translateY(12px) scale(.94); animation: transitionContent .52s ease-out .08s forwards; }
+.transition-content strong { font-size: clamp(1.8rem,5vw,3.8rem); letter-spacing: -.055em; text-shadow: 0 6px 28px rgba(0,0,0,.22); }
+.transition-content span { color: rgba(240,253,244,.78); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; }
+
+/* Efek 1: liquid ripple */
+.page-transition-overlay.liquid.is-active { animation-name: liquidReveal; }
+/* Efek 2: blur dissolve */
+.page-transition-overlay.blur { clip-path: none; transform: scale(1.08); filter: blur(18px); }
+.page-transition-overlay.blur.is-active { animation: blurDissolve .72s ease-out forwards; }
+/* Efek 3: glass slide */
+.page-transition-overlay.slide { clip-path: none; transform: translateX(100%); }
+.page-transition-overlay.slide.is-active { animation: glassSlide .7s cubic-bezier(.76,0,.18,1) forwards; }
+/* Efek 4: split glass */
+.page-transition-overlay.split { clip-path: none; background: transparent; }
+.page-transition-overlay.split.is-active { opacity: 1; animation: none; }
+.page-transition-overlay.split::before, .page-transition-overlay.split::after { top: 0; bottom: 0; width: 51%; height: auto; min-width: 0; min-height: 0; border: 0; border-radius: 0; filter: none; box-shadow: none; background: linear-gradient(135deg, rgba(5,46,22,.98), rgba(20,83,45,.96)); animation: none; }
+.page-transition-overlay.split::before { left: 0; transform: translateX(-100%); }
+.page-transition-overlay.split::after { right: 0; transform: translateX(100%); background: linear-gradient(225deg, rgba(5,46,22,.98), rgba(6,78,59,.96)); }
+.page-transition-overlay.split.is-active::before { animation: splitLeft .7s cubic-bezier(.76,0,.18,1) forwards; }
+.page-transition-overlay.split.is-active::after { animation: splitRight .7s cubic-bezier(.76,0,.18,1) forwards; }
+/* Efek 5: soft zoom */
+.page-transition-overlay.zoom { clip-path: none; transform: scale(.12); border-radius: 50%; }
+.page-transition-overlay.zoom.is-active { animation: softZoom .72s cubic-bezier(.76,0,.18,1) forwards; }
+/* Efek 6: folding paper */
+.page-transition-overlay.fold { clip-path: polygon(0 0, 48% 0, 48% 100%, 0 100%); transform: translateX(-100%) rotateY(-15deg); transform-origin: right center; box-shadow: 25px 0 35px rgba(0,0,0,.22); }
+.page-transition-overlay.fold.is-active { animation: paperFold .75s cubic-bezier(.76,0,.18,1) forwards; }
+
+@keyframes liquidReveal { from { opacity: 1; clip-path: circle(0% at 50% 50%); } to { opacity: 1; clip-path: circle(145% at 50% 50%); } }
+@keyframes liquidOrb { from { transform: scale(.82) translate(-3%,-2%); } to { transform: scale(1.08) translate(3%,2%); } }
+@keyframes liquidShine { from { transform: rotate(-28deg) translateX(-70%); } to { transform: rotate(-28deg) translateX(70%); } }
+@keyframes transitionContent { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes blurDissolve { from { opacity: 0; transform: scale(1.08); filter: blur(18px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+@keyframes glassSlide { from { opacity: 1; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes splitLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes splitRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes softZoom { from { opacity: 0; transform: scale(.12); border-radius: 50%; } to { opacity: 1; transform: scale(1); border-radius: 0; } }
+@keyframes paperFold { 0% { opacity: 1; transform: translateX(-100%) rotateY(-15deg); } 55% { opacity: 1; transform: translateX(0) rotateY(-15deg); } 100% { opacity: 1; transform: translateX(0) rotateY(0); } }
+
+/* Fallback penuh layar: tidak ada varian yang berhenti di setengah layar. */
+.page-transition-overlay.split { clip-path: inset(0 50% 0 50%); background: radial-gradient(circle at 50% 50%, rgba(134,239,172,.65), transparent 32%), linear-gradient(135deg, #052e16, #14532d 52%, #064e3b); }
+.page-transition-overlay.split::before, .page-transition-overlay.split::after { display: none; }
+.page-transition-overlay.split.is-active { animation: splitFullReveal .95s cubic-bezier(.76,0,.18,1) forwards; }
+.page-transition-overlay.fold { clip-path: none; transform: translateX(-100%) rotateY(-8deg); }
+.page-transition-overlay.fold.is-active { animation: paperFoldFull .95s cubic-bezier(.76,0,.18,1) forwards; }
+@keyframes splitFullReveal { from { opacity: 1; clip-path: inset(0 50% 0 50%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes paperFoldFull { 0% { opacity: 1; transform: translateX(-100%) rotateY(-8deg); } 65% { opacity: 1; transform: translateX(0) rotateY(-8deg); } 100% { opacity: 1; transform: translateX(0) rotateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-overlay, .page-transition-overlay::before, .page-transition-overlay::after, .transition-content { animation: none !important; transition: none !important; }
+  .page-transition-overlay.is-active { opacity: 1; clip-path: circle(145% at 50% 50%); transform: none; filter: none; }
+  .transition-content { opacity: 1; transform: none; }
+}
+
+/* Menahan halaman baru di balik overlay agar tidak terjadi flash saat render. */
+body.page-loading { opacity: 0; animation: none !important; }
+body.page-loading .site-header,
+body.page-loading main,
+body.page-loading .site-footer { visibility: hidden; }
+
+.page-transition-overlay.page-enter {
+  opacity: 1;
+  clip-path: circle(145% at 50% 50%);
+  animation: liquidExit .9s cubic-bezier(.76, 0, .18, 1) forwards;
+}
+.page-transition-overlay.page-enter .transition-content {
+  animation: transitionContentOut .42s ease-in forwards;
+}
+
+@keyframes liquidExit {
+  from { opacity: 1; clip-path: circle(145% at 50% 50%); }
+  to { opacity: 0; clip-path: circle(0% at 50% 50%); }
+}
+@keyframes transitionContentOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-10px) scale(.96); }
+}
