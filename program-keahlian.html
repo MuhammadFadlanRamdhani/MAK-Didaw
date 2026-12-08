@@ -1,7 +1,168 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>[ISI NAMA SEKOLAH] | Program Keahlian</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/page-transitions.css">
-  <link rel="stylesheet" href="css/page-transitions.css"></head>
-<body><header class="site-header"><nav class="navbar container"><a class="brand" href="index.html">[ISI NAMA SEKOLAH]</a><button class="menu-toggle" type="button">☰</button><ul class="nav-menu"><li><a href="index.html">Beranda</a></li><li><a href="profil.html">Profil</a></li><li><a class="active" href="program-keahlian.html">Program Keahlian</a></li><li><a href="berita.html">Berita</a></li><li><a href="pendaftaran.html">Pendaftaran</a></li><li><a href="kontak.html">Kontak</a></li><li class="theme-item"><button class="theme-toggle" type="button" aria-label="Gunakan mode gelap">🌙</button></li></ul></nav></header>
-<main><section class="page-header"><div class="container"><h1>[ISI JUDUL PROGRAM KEAHLIAN]</h1><p>[ISI DESKRIPSI PEMBUKA]</p></div></section><section class="section container"><div class="card-grid"><article class="card"><div class="image-placeholder">[GAMBAR JURUSAN 1]</div><h2>[NAMA JURUSAN 1]</h2><p>[DESKRIPSI JURUSAN 1]</p><h3>Kompetensi</h3><ul><li>[KOMPETENSI 1]</li><li>[KOMPETENSI 2]</li><li>[KOMPETENSI 3]</li></ul><p><strong>Prospek:</strong> [ISI PROSPEK LULUSAN]</p></article><article class="card"><div class="image-placeholder">[GAMBAR JURUSAN 2]</div><h2>[NAMA JURUSAN 2]</h2><p>[DESKRIPSI JURUSAN 2]</p><h3>Kompetensi</h3><ul><li>[KOMPETENSI 1]</li><li>[KOMPETENSI 2]</li><li>[KOMPETENSI 3]</li></ul><p><strong>Prospek:</strong> [ISI PROSPEK LULUSAN]</p></article></div></section></main><footer class="site-footer"><div class="container"><p>[ISI COPYRIGHT]</p></div></footer>  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAK DIDAW | Program Keahlian</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/page-transitions.css">
+  <style>
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      margin-top: .85rem;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .24rem .62rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, .14);
+      color: var(--primary);
+      border: 1px solid rgba(22, 163, 74, .25);
+    }
+    .card h2 {
+      margin: .55rem 0 .45rem;
+      font-size: 1.24rem;
+    }
+    .card h3 {
+      margin: .85rem 0 .4rem;
+      font-size: .98rem;
+    }
+    .card ul {
+      display: grid;
+      gap: .3rem;
+      font-size: .93rem;
+      margin-bottom: .75rem;
+    }
+    .prospect {
+      font-size: .91rem;
+      color: var(--text);
+    }
+    body.dark .badge {
+      background: rgba(74, 222, 128, .14);
+      border-color: rgba(74, 222, 128, .3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="brand" href="index.html">Madrasah Aliyah Kejuruan DIDAW</a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a class="active" href="program-keahlian.html">Program Keahlian</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="pendaftaran.html">Pendaftaran</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li class="theme-item"><button class="theme-toggle" type="button" aria-label="Gunakan mode gelap">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+<section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Kurikulum Vokasi &amp; Pembinaan Akhlak</p>
+        <h1>Program Keahlian MAK DIDAW</h1>
+        <p>Di Madrasah Aliyah Kejuruan DIDAW, siswa belajar keterampilan kerja di bidang teknologi, media kreatif, bisnis syariah, dan perhotelan halal. Pelajaran praktik kami barengi dengan pembiasaan sikap jujur, teliti, dan siap bekerja sama sejak bangku sekolah.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2>6 Konsentrasi Keahlian di MAK DIDAW</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="image-placeholder">[Foto Lab RPL · Coding & Aplikasi]</div>
+          <span class="badge">RPL · Akreditasi A · 3 Tahun</span>
+          <h2>Rekayasa Perangkat Lunak (RPL)</h2>
+          <p>Siswa berlatih merancang, menulis kode, dan menguji aplikasi web maupun ponsel. Fokus utamanya adalah membangun program yang rapi, aman, dan mudah dipakai pengguna.</p>
+          <h3>Kompetensi Utama</h3>
+          <ul>
+            <li>Pembuatan situs web menggunakan HTML, CSS, JavaScript, dan backend</li>
+            <li>Pemrograman aplikasi ponsel serta pengelolaan basis data SQL dan NoSQL</li>
+            <li>Perancangan tampilan antarmuka (UI/UX) dan kerja tim memakai Git</li>
+          </ul>
+          <p class="prospect"><strong>Prospek:</strong> Web Developer, Mobile App Developer, QA Tester, Staf IT, atau kuliah di jurusan Teknik Informatika dan Sistem Informasi.</p>
+        </article>
+        <article class="card">
+          <div class="image-placeholder">[Foto Lab TKJ · Jaringan & Server]</div>
+          <span class="badge">TKJ · Akreditasi A · 3 Tahun</span>
+          <h2>Teknik Komputer &amp; Jaringan (TKJ)</h2>
+          <p>Di jurusan ini, siswa praktik langsung merakit komputer, menyambung kabel jaringan, mengatur router dan server Linux, serta menjaga keamanan data jaringan sekolah maupun kantor.</p>
+          <h3>Kompetensi Utama</h3>
+          <ul>
+            <li>Pemasangan dan pengaturan router jaringan MikroTik serta Cisco</li>
+            <li>Pengelolaan server Linux, mesin virtual, dan layanan cloud</li>
+            <li>Penyambungan kabel fiber optik serta pengamanan lalu lintas jaringan</li>
+          </ul>
+          <p class="prospect"><strong>Prospek:</strong> Teknisi Jaringan, Administrator Server, Teknisi Fiber Optik, IT Support, atau kuliah Teknik Komputer.</p>
+        </article>
+        <article class="card">
+          <div class="image-placeholder">[Foto Studio DKV · Desain & Fotografi]</div>
+          <span class="badge">DKV · Akreditasi A · 3 Tahun</span>
+          <h2>Desain Komunikasi Visual (DKV)</h2>
+          <p>Siswa belajar menyampaikan pesan lewat karya visual yang jelas, jujur, dan enak dilihat, mulai dari desain logo, kemasan produk, foto katalog, sampai konten media sosial.</p>
+          <h3>Kompetensi Utama</h3>
+          <ul>
+            <li>Desain grafis dasar, tata huruf (tipografi), dan identitas merek</li>
+            <li>Gambar vektor, desain kemasan produk, serta tata letak cetak</li>
+            <li>Fotografi produk, penyuntingan gambar, dan grafis gerak sederhana</li>
+          </ul>
+          <p class="prospect"><strong>Prospek:</strong> Desainer Grafis, Desainer Kemasan, Pembuat Konten Visual, Ilustrator Lepas, atau kuliah jurusan DKV.</p>
+        </article>
+        <article class="card">
+          <div class="image-placeholder">[Foto Studio BCF · Kamera & Editing]</div>
+          <span class="badge">BCF · Akreditasi A · 3 Tahun</span>
+          <h2>Broadcasting &amp; Produksi Film (BCF)</h2>
+          <p>Kelas ini melatih siswa memproduksi tayangan audio-visual dari tahap naskah sampai siap tayang, baik berupa film pendek, liputan kegiatan, siniar, maupun siaran langsung.</p>
+          <h3>Kompetensi Utama</h3>
+          <ul>
+            <li>Pengambilan gambar dengan kamera DSLR dan kamera video studio</li>
+            <li>Penulisan naskah cerita, papan cerita (storyboard), dan pengarahan adegan</li>
+            <li>Perekaman suara jernih, penataan cahaya, dan pengendalian audio</li>
+          </ul>
+          <p class="prospect"><strong>Prospek:</strong> Juru Kamera, Editor Video, Operator Siaran, Produser Siniar, atau kuliah Ilmu Komunikasi dan Perfilman.</p>
+        </article>
+        <article class="card">
+          <div class="image-placeholder">[Foto Mini Bank · Bisnis & Akuntansi Syariah]</div>
+          <span class="badge">BDAS · Akreditasi A · 3 Tahun</span>
+          <h2>Bisnis Digital &amp; Akuntansi Syariah</h2>
+          <p>Siswa mempelajari cara berjualan daring secara jujur dan tertib administrasi, sekaligus mencatat pembukuan keuangan sesuai prinsip akad syariah yang rapi dan mudah diperiksa.</p>
+          <h3>Kompetensi Utama</h3>
+          <ul>
+            <li>Pemasaran digital, penulisan iklan yang jelas, dan pengelolaan toko daring</li>
+            <li>Pencatatan kas, penyusunan laporan keuangan, dan pengenalan pajak</li>
+            <li>Dasar akad jual beli syariah serta pelayanan lembaga keuangan mikro</li>
+          </ul>
+          <p class="prospect"><strong>Prospek:</strong> Staf Pemasaran Digital, Staf Pembukuan, Admin Toko Daring, Teller Lembaga Keuangan Syariah, atau Wirausaha Mandiri.</p>
+        </article>
+        <article class="card">
+          <div class="image-placeholder">[Foto Mini Hotel · Layanan & Wisata Halal]</div>
+          <span class="badge">PPH · Akreditasi A · 3 Tahun</span>
+          <h2>Perhotelan &amp; Pariwisata Halal (PPH)</h2>
+          <p>Siswa berlatih melayani tamu dengan ramah, santun, dan cekatan sesuai standar perhotelan serta tata kelola wisata ramah muslim, termasuk pencatatan reservasi dan penyusunan jadwal perjalanan.</p>
+          <h3>Kompetensi Utama</h3>
+          <ul>
+            <li>Pelayanan meja depan (Front Office), reservasi kamar, dan penerimaan tamu</li>
+            <li>Penataan kamar (Housekeeping) dan kebersihan fasilitas sesuai standar halal</li>
+            <li>Penyusunan jadwal wisata edukasi, pemesanan tiket, dan pemanduan tamu</li>
+          </ul>
+          <p class="prospect"><strong>Prospek:</strong> Resepsionis Hotel, Staf Layanan Tamu, Perencana Wisata Halal, Staf Biro Perjalanan, atau kuliah jurusan Pariwisata.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Madrasah Aliyah Kejuruan DIDAW. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="js/script.js"></script></body></html>
+  <script src="js/script.js"></script>
+</body>
+</html>
