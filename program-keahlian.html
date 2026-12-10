@@ -8,39 +8,487 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/page-transitions.css">
   <style>
+    @keyframes pageEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: .75rem;
+      position: relative;
+      z-index: 1;
+    }
+    .breadcrumb a { color: var(--primary); font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: .95rem;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .stat-value {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      display: block;
+      font-size: .86rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .quick-nav a {
+      padding: .42rem .9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 83, 45, .2);
+      background: rgba(255, 255, 255, .68);
+      color: var(--primary);
+      font-size: .85rem;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-subtitle {
+      max-width: 680px;
+      color: var(--muted);
+      margin-top: .35rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1.75rem;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      padding: .55rem 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      transition: .2s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(20, 83, 45, .92), rgba(22, 163, 74, .82));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, .75);
+    }
+
+    .program-card {
+      display: flex;
+      flex-direction: column;
+      gap: .68rem;
+    }
+    .program-card[hidden] { display: none; }
+    .program-card h2 { margin: .2rem 0 0; font-size: 1.26rem; }
+    .program-card h3 { margin: .3rem 0 .1rem; font-size: .98rem; }
+    .program-card ul { display: grid; gap: .28rem; font-size: .92rem; }
+
+    .program-visual {
+      height: 185px;
+      border-radius: .85rem;
+      overflow: hidden;
+    }
+    .program-visual .image-placeholder {
+      min-height: 100%;
+      height: 100%;
+    }
+    .program-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .15rem;
+    }
     .badge {
       display: inline-block;
-      width: fit-content;
-      margin-top: .85rem;
-      font-size: .78rem;
+      font-size: .75rem;
       font-weight: 700;
-      padding: .24rem .62rem;
+      padding: .22rem .58rem;
       border-radius: 999px;
       background: rgba(22, 163, 74, .14);
       color: var(--primary);
       border: 1px solid rgba(22, 163, 74, .25);
     }
-    .card h2 {
-      margin: .55rem 0 .45rem;
-      font-size: 1.24rem;
+    .badge-code {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
-    .card h3 {
-      margin: .85rem 0 .4rem;
-      font-size: .98rem;
-    }
-    .card ul {
+
+    .card-metrics {
       display: grid;
-      gap: .3rem;
-      font-size: .93rem;
-      margin-bottom: .75rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .45rem;
+      margin: .1rem 0;
     }
-    .prospect {
-      font-size: .91rem;
+    .metric-pill {
+      padding: .4rem .6rem;
+      border-radius: .6rem;
+      background: rgba(220, 252, 231, .55);
+      border: 1px solid rgba(22, 163, 74, .22);
+      font-size: .79rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+    }
+    .card-info-line {
+      font-size: .87rem;
       color: var(--text);
+      padding: .42rem .65rem;
+      border-radius: .55rem;
+      background: rgba(255, 255, 255, .52);
+      border: 1px solid rgba(20, 83, 45, .1);
     }
-    body.dark .badge {
+    .card-info-line strong { color: var(--primary); }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .36rem;
+      margin: .15rem 0 .25rem;
+    }
+    .chip {
+      font-size: .76rem;
+      padding: .2rem .52rem;
+      border-radius: .5rem;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(20, 83, 45, .15);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .program-prospect { font-size: .89rem; color: var(--text); }
+    .card-actions {
+      margin-top: auto;
+      padding-top: .5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      border-top: 1px solid rgba(20, 83, 45, .12);
+    }
+    .detail-btn {
+      border: 1px solid var(--primary);
+      background: rgba(255, 255, 255, .75);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: .42rem .85rem;
+      font: inherit;
+      font-size: .83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .detail-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .program-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-weight: 700;
+      font-size: .88rem;
+      color: var(--primary);
+    }
+    .program-link:hover { text-decoration: underline; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      text-align: left;
+      font-size: .92rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: .9rem 1rem;
+      border-bottom: 1px solid rgba(20, 83, 45, .12);
+      vertical-align: top;
+    }
+    .compare-table thead th {
+      background: rgba(20, 83, 45, .09);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+
+    .facility-card {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+    .facility-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    .facility-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: .75rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(220, 252, 231, .9), rgba(207, 250, 254, .8));
+      border: 1px solid rgba(22, 163, 74, .25);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .facility-icon svg { width: 24px; height: 24px; }
+    .facility-meta {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(22, 163, 74, .12);
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 163, 74, .2);
+    }
+    .facility-card h3 { margin: .15rem 0 0; font-size: 1.08rem; }
+    .facility-card ul { font-size: .89rem; display: grid; gap: .25rem; color: var(--text); }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+    }
+    .step-card {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      position: relative;
+    }
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: .95rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+    }
+    .step-stat {
+      margin-top: auto;
+      padding: .4rem .6rem;
+      border-radius: .55rem;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(22, 163, 74, .12);
+      border: 1px solid rgba(22, 163, 74, .22);
+      width: fit-content;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 1000;
+      background: rgba(9, 20, 14, .65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-card {
+      width: min(760px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 1.15rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      padding: 1.5rem;
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .9rem;
+      border-bottom: 1px solid rgba(20, 83, 45, .14);
+      margin-bottom: 1rem;
+    }
+    .modal-close {
+      border: 1px solid rgba(20, 83, 45, .2);
+      background: rgba(220, 252, 231, .55);
+      color: var(--primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { background: var(--primary); color: #ffffff; }
+    .modal-meta { font-size: .88rem; color: var(--muted); margin-top: .25rem; }
+    .modal-desc { font-size: .95rem; margin-bottom: 1.1rem; }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .modal-box {
+      padding: .95rem 1rem;
+      border-radius: .85rem;
+      background: rgba(240, 253, 244, .8);
+      border: 1px solid rgba(22, 163, 74, .22);
+    }
+    .modal-box h4 { color: var(--primary); margin-bottom: .5rem; font-size: .96rem; }
+    .modal-box ul { display: grid; gap: .35rem; font-size: .88rem; }
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      padding-top: .9rem;
+      border-top: 1px solid rgba(20, 83, 45, .14);
+    }
+
+    body.dark .quick-nav a {
+      background: rgba(15, 23, 18, .7);
+      border-color: rgba(74, 222, 128, .28);
+      color: var(--primary);
+    }
+    body.dark .quick-nav a:hover { background: var(--secondary); color: #0b1a12; }
+    body.dark .badge,
+    body.dark .step-stat,
+    body.dark .facility-meta {
       background: rgba(74, 222, 128, .14);
       border-color: rgba(74, 222, 128, .3);
+    }
+    body.dark .badge-code {
+      background: var(--secondary);
+      color: #0b1a12;
+      border-color: var(--secondary);
+    }
+    body.dark .metric-pill {
+      background: rgba(20, 65, 39, .55);
+      border-color: rgba(74, 222, 128, .28);
+    }
+    body.dark .card-info-line {
+      background: rgba(15, 23, 18, .65);
+      border-color: rgba(255, 255, 255, .12);
+    }
+    body.dark .chip {
+      background: rgba(15, 23, 18, .75);
+      border-color: rgba(255, 255, 255, .14);
+    }
+    body.dark .card-actions { border-top-color: rgba(255, 255, 255, .12); }
+    body.dark .detail-btn {
+      background: rgba(15, 23, 18, .72);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    body.dark .detail-btn:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #0b1a12;
+    }
+    body.dark .compare-table thead th { background: rgba(74, 222, 128, .12); }
+    body.dark .compare-table th,
+    body.dark .compare-table td { border-bottom-color: rgba(255, 255, 255, .1); }
+    body.dark .filter-btn.active {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+    }
+    body.dark .modal-card {
+      background: #132119;
+      color: var(--text);
+      border-color: rgba(255, 255, 255, .18);
+    }
+    body.dark .modal-header,
+    body.dark .modal-footer { border-color: rgba(255, 255, 255, .14); }
+    body.dark .modal-box {
+      background: rgba(20, 38, 28, .85);
+      border-color: rgba(74, 222, 128, .25);
+    }
+    body.dark .modal-close {
+      background: rgba(74, 222, 128, .14);
+      border-color: rgba(74, 222, 128, .3);
+      color: var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 800px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .stats-grid,
+      .roadmap-grid,
+      .card-metrics { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -64,96 +512,576 @@
   <main>
 <section class="page-header">
       <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Program Keahlian</span>
+        </nav>
         <p class="eyebrow">Kurikulum Vokasi &amp; Pembinaan Akhlak</p>
         <h1>Program Keahlian MAK DIDAW</h1>
         <p>Di Madrasah Aliyah Kejuruan DIDAW, siswa belajar keterampilan kerja di bidang teknologi, media kreatif, bisnis syariah, dan perhotelan halal. Pelajaran praktik kami barengi dengan pembiasaan sikap jujur, teliti, dan siap bekerja sama sejak bangku sekolah.</p>
+
+        <div class="stats-grid" aria-label="Ringkasan statistik program keahlian">
+          <div class="stat-card">
+            <span class="stat-value">6</span>
+            <span class="stat-label">Jurusan Keahlian Aktif</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">70 : 30</span>
+            <span class="stat-label">Perbandingan Praktik &amp; Teori</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">35+</span>
+            <span class="stat-label">Perusahaan &amp; Lembaga Mitra PKL</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">95%</span>
+            <span class="stat-label">Alumni Bekerja, Kuliah, &amp; Usaha</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">12</span>
+            <span class="stat-label">Ruang Laboratorium &amp; Studio</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">1.250+</span>
+            <span class="stat-label">Lulusan Tersebar di Industri &amp; Kampus</span>
+          </div>
+        </div>
+
+        <nav class="quick-nav" aria-label="Navigasi cepat bagian halaman">
+          <a href="#jurusan">Daftar Jurusan</a>
+          <a href="#perbandingan">Perbandingan</a>
+          <a href="#fasilitas">Fasilitas Lab</a>
+          <a href="#roadmap">Roadmap 4 Tahap</a>
+        </nav>
       </div>
     </section>
 
-    <section class="section container">
-      <h2>6 Konsentrasi Keahlian di MAK DIDAW</h2>
+    <section id="jurusan" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pilihan Jurusan</p>
+          <h2>6 Konsentrasi Keahlian di MAK DIDAW</h2>
+          <p class="section-subtitle">Jumlah siswa tiap kelas kami batasi agar pendampingan guru lebih merata. Setiap siswa menyusun tugas proyek nyata dan mengikuti uji kompetensi resmi di akhir masa belajar.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter program keahlian">
+        <button class="filter-btn active" type="button" data-filter="all">Semua Program (6)</button>
+        <button class="filter-btn" type="button" data-filter="teknologi">Teknologi &amp; IT (2)</button>
+        <button class="filter-btn" type="button" data-filter="kreatif">Kreatif &amp; Media (2)</button>
+        <button class="filter-btn" type="button" data-filter="bisnis">Bisnis &amp; Syariah (2)</button>
+      </div>
+
       <div class="card-grid">
-        <article class="card">
-          <div class="image-placeholder">[Foto Lab RPL · Coding & Aplikasi]</div>
-          <span class="badge">RPL · Akreditasi A · 3 Tahun</span>
+        <article class="card program-card" data-category="teknologi">
+          <div class="program-visual">
+            <div class="image-placeholder">[Ilustrasi Lab RPL · Coding & Aplikasi]</div>
+          </div>
+          <div class="program-meta">
+            <span class="badge badge-code">RPL</span>
+            <span class="badge">Akreditasi A</span>
+            <span class="badge">3 Tahun</span>
+          </div>
           <h2>Rekayasa Perangkat Lunak (RPL)</h2>
+          <div class="card-metrics">
+            <span class="metric-pill">Kuota: 72 Siswa · 2 Rombel</span>
+            <span class="metric-pill">24 JP Praktik/Mgg</span>
+          </div>
           <p>Siswa berlatih merancang, menulis kode, dan menguji aplikasi web maupun ponsel. Fokus utamanya adalah membangun program yang rapi, aman, dan mudah dipakai pengguna.</p>
+          <p class="card-info-line"><strong>Ketua Program:</strong> Ust. Ahmad Fauzi, S.Kom., M.T.</p>
           <h3>Kompetensi Utama</h3>
           <ul>
             <li>Pembuatan situs web menggunakan HTML, CSS, JavaScript, dan backend</li>
             <li>Pemrograman aplikasi ponsel serta pengelolaan basis data SQL dan NoSQL</li>
             <li>Perancangan tampilan antarmuka (UI/UX) dan kerja tim memakai Git</li>
+            <li>Pengujian fungsi program sebelum aplikasi dipasang ke server</li>
           </ul>
-          <p class="prospect"><strong>Prospek:</strong> Web Developer, Mobile App Developer, QA Tester, Staf IT, atau kuliah di jurusan Teknik Informatika dan Sistem Informasi.</p>
+          <p class="card-info-line"><strong>Contoh Proyek Akhir:</strong> Sistem Presensi QR Madrasah, Aplikasi Kasir Kantin Halal, dan Portal PPDB Online.</p>
+          <div class="chip-list" aria-label="Tools dan sertifikasi RPL">
+            <span class="chip">HTML/CSS/JS</span>
+            <span class="chip">Git &amp; GitHub</span>
+            <span class="chip">SQL</span>
+            <span class="chip">UI/UX</span>
+            <span class="chip">REST API</span>
+            <span class="chip">Sertifikasi BNSP</span>
+          </div>
+          <p class="program-prospect"><strong>Prospek:</strong> Web Developer, Mobile App Developer, QA Tester, Staf IT, atau kuliah di jurusan Teknik Informatika dan Sistem Informasi.</p>
+          <div class="card-actions">
+            <button class="detail-btn" type="button" data-program="rpl">Lihat Silabus &amp; Lab</button>
+            <a class="program-link" href="pendaftaran.html">Daftar Jurusan Ini <span class="arrow">→</span></a>
+          </div>
         </article>
-        <article class="card">
-          <div class="image-placeholder">[Foto Lab TKJ · Jaringan & Server]</div>
-          <span class="badge">TKJ · Akreditasi A · 3 Tahun</span>
+
+        <article class="card program-card" data-category="teknologi">
+          <div class="program-visual">
+            <div class="image-placeholder">[Ilustrasi Lab TKJ · Jaringan & Server]</div>
+          </div>
+          <div class="program-meta">
+            <span class="badge badge-code">TKJ</span>
+            <span class="badge">Akreditasi A</span>
+            <span class="badge">3 Tahun</span>
+          </div>
           <h2>Teknik Komputer &amp; Jaringan (TKJ)</h2>
+          <div class="card-metrics">
+            <span class="metric-pill">Kuota: 72 Siswa · 2 Rombel</span>
+            <span class="metric-pill">24 JP Praktik/Mgg</span>
+          </div>
           <p>Di jurusan ini, siswa praktik langsung merakit komputer, menyambung kabel jaringan, mengatur router dan server Linux, serta menjaga keamanan data jaringan sekolah maupun kantor.</p>
+          <p class="card-info-line"><strong>Ketua Program:</strong> Bapak Bagus Santoso, S.T.</p>
           <h3>Kompetensi Utama</h3>
           <ul>
             <li>Pemasangan dan pengaturan router jaringan MikroTik serta Cisco</li>
             <li>Pengelolaan server Linux, mesin virtual, dan layanan cloud</li>
             <li>Penyambungan kabel fiber optik serta pengamanan lalu lintas jaringan</li>
+            <li>Perakitan perangkat keras, pelacakan gangguan, dan perawatan lab</li>
           </ul>
-          <p class="prospect"><strong>Prospek:</strong> Teknisi Jaringan, Administrator Server, Teknisi Fiber Optik, IT Support, atau kuliah Teknik Komputer.</p>
+          <p class="card-info-line"><strong>Contoh Proyek Akhir:</strong> Jaringan Hotspot Sekolah Multi-VLAN, Server Ujian Lokal, dan Pantauan Jaringan Grafana.</p>
+          <div class="chip-list" aria-label="Tools dan sertifikasi TKJ">
+            <span class="chip">MikroTik</span>
+            <span class="chip">Cisco</span>
+            <span class="chip">Linux Server</span>
+            <span class="chip">Fiber Optik</span>
+            <span class="chip">Cybersecurity</span>
+            <span class="chip">Sertifikasi MTCNA/BNSP</span>
+          </div>
+          <p class="program-prospect"><strong>Prospek:</strong> Teknisi Jaringan, Administrator Server, Teknisi Fiber Optik, IT Support, atau kuliah Teknik Komputer.</p>
+          <div class="card-actions">
+            <button class="detail-btn" type="button" data-program="tkj">Lihat Silabus &amp; Lab</button>
+            <a class="program-link" href="pendaftaran.html">Daftar Jurusan Ini <span class="arrow">→</span></a>
+          </div>
         </article>
-        <article class="card">
-          <div class="image-placeholder">[Foto Studio DKV · Desain & Fotografi]</div>
-          <span class="badge">DKV · Akreditasi A · 3 Tahun</span>
+
+        <article class="card program-card" data-category="kreatif">
+          <div class="program-visual">
+            <div class="image-placeholder">[Ilustrasi Studio DKV · Desain & Fotografi]</div>
+          </div>
+          <div class="program-meta">
+            <span class="badge badge-code">DKV</span>
+            <span class="badge">Akreditasi A</span>
+            <span class="badge">3 Tahun</span>
+          </div>
           <h2>Desain Komunikasi Visual (DKV)</h2>
+          <div class="card-metrics">
+            <span class="metric-pill">Kuota: 72 Siswa · 2 Rombel</span>
+            <span class="metric-pill">22 JP Praktik/Mgg</span>
+          </div>
           <p>Siswa belajar menyampaikan pesan lewat karya visual yang jelas, jujur, dan enak dilihat, mulai dari desain logo, kemasan produk, foto katalog, sampai konten media sosial.</p>
+          <p class="card-info-line"><strong>Ketua Program:</strong> Ibu Nadia Rahmawati, S.Ds.</p>
           <h3>Kompetensi Utama</h3>
           <ul>
             <li>Desain grafis dasar, tata huruf (tipografi), dan identitas merek</li>
             <li>Gambar vektor, desain kemasan produk, serta tata letak cetak</li>
             <li>Fotografi produk, penyuntingan gambar, dan grafis gerak sederhana</li>
+            <li>Penyusunan konten visual dan pengelolaan akun media sosial</li>
           </ul>
-          <p class="prospect"><strong>Prospek:</strong> Desainer Grafis, Desainer Kemasan, Pembuat Konten Visual, Ilustrator Lepas, atau kuliah jurusan DKV.</p>
+          <p class="card-info-line"><strong>Contoh Proyek Akhir:</strong> Pembaruan Kemasan UMKM Halal, Buku Saku Visual Madrasah, dan Poster Kampanye Sosial.</p>
+          <div class="chip-list" aria-label="Tools dan sertifikasi DKV">
+            <span class="chip">Illustrator</span>
+            <span class="chip">Photoshop</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Fotografi</span>
+            <span class="chip">Branding</span>
+            <span class="chip">Sertifikasi BNSP</span>
+          </div>
+          <p class="program-prospect"><strong>Prospek:</strong> Desainer Grafis, Desainer Kemasan, Pembuat Konten Visual, Ilustrator Lepas, atau kuliah jurusan DKV.</p>
+          <div class="card-actions">
+            <button class="detail-btn" type="button" data-program="dkv">Lihat Silabus &amp; Lab</button>
+            <a class="program-link" href="pendaftaran.html">Daftar Jurusan Ini <span class="arrow">→</span></a>
+          </div>
         </article>
-        <article class="card">
-          <div class="image-placeholder">[Foto Studio BCF · Kamera & Editing]</div>
-          <span class="badge">BCF · Akreditasi A · 3 Tahun</span>
+
+        <article class="card program-card" data-category="kreatif">
+          <div class="program-visual">
+            <div class="image-placeholder">[Ilustrasi Studio BCF · Kamera & Editing]</div>
+          </div>
+          <div class="program-meta">
+            <span class="badge badge-code">BCF</span>
+            <span class="badge">Akreditasi A</span>
+            <span class="badge">3 Tahun</span>
+          </div>
           <h2>Broadcasting &amp; Produksi Film (BCF)</h2>
+          <div class="card-metrics">
+            <span class="metric-pill">Kuota: 36 Siswa · 1 Rombel</span>
+            <span class="metric-pill">24 JP Praktik/Mgg</span>
+          </div>
           <p>Kelas ini melatih siswa memproduksi tayangan audio-visual dari tahap naskah sampai siap tayang, baik berupa film pendek, liputan kegiatan, siniar, maupun siaran langsung.</p>
+          <p class="card-info-line"><strong>Ketua Program:</strong> Bapak Dimas Prasetyo, S.Sn.</p>
           <h3>Kompetensi Utama</h3>
           <ul>
             <li>Pengambilan gambar dengan kamera DSLR dan kamera video studio</li>
             <li>Penulisan naskah cerita, papan cerita (storyboard), dan pengarahan adegan</li>
             <li>Perekaman suara jernih, penataan cahaya, dan pengendalian audio</li>
+            <li>Penyuntingan video, penyesuaian warna, dan siaran langsung multi-kamera</li>
           </ul>
-          <p class="prospect"><strong>Prospek:</strong> Juru Kamera, Editor Video, Operator Siaran, Produser Siniar, atau kuliah Ilmu Komunikasi dan Perfilman.</p>
+          <p class="card-info-line"><strong>Contoh Proyek Akhir:</strong> Film Pendek Edukasi Remaja, Dokumenter Profil Sekolah, dan Siaran Langsung Wisuda 4 Kamera.</p>
+          <div class="chip-list" aria-label="Tools dan sertifikasi BCF">
+            <span class="chip">Premiere Pro</span>
+            <span class="chip">DaVinci Resolve</span>
+            <span class="chip">OBS Studio</span>
+            <span class="chip">Kamera Cinema</span>
+            <span class="chip">Audio Mixing</span>
+            <span class="chip">Sertifikasi BNSP</span>
+          </div>
+          <p class="program-prospect"><strong>Prospek:</strong> Juru Kamera, Editor Video, Operator Siaran, Produser Siniar, atau kuliah Ilmu Komunikasi dan Perfilman.</p>
+          <div class="card-actions">
+            <button class="detail-btn" type="button" data-program="bcf">Lihat Silabus &amp; Lab</button>
+            <a class="program-link" href="pendaftaran.html">Daftar Jurusan Ini <span class="arrow">→</span></a>
+          </div>
         </article>
-        <article class="card">
-          <div class="image-placeholder">[Foto Mini Bank · Bisnis & Akuntansi Syariah]</div>
-          <span class="badge">BDAS · Akreditasi A · 3 Tahun</span>
+
+        <article class="card program-card" data-category="bisnis">
+          <div class="program-visual">
+            <div class="image-placeholder">[Ilustrasi Mini Bank · Bisnis & Akuntansi Syariah]</div>
+          </div>
+          <div class="program-meta">
+            <span class="badge badge-code">BDAS</span>
+            <span class="badge">Akreditasi A</span>
+            <span class="badge">3 Tahun</span>
+          </div>
           <h2>Bisnis Digital &amp; Akuntansi Syariah</h2>
+          <div class="card-metrics">
+            <span class="metric-pill">Kuota: 72 Siswa · 2 Rombel</span>
+            <span class="metric-pill">20 JP Praktik/Mgg</span>
+          </div>
           <p>Siswa mempelajari cara berjualan daring secara jujur dan tertib administrasi, sekaligus mencatat pembukuan keuangan sesuai prinsip akad syariah yang rapi dan mudah diperiksa.</p>
+          <p class="card-info-line"><strong>Ketua Program:</strong> Ibu Siti Aminah, S.E., M.Ak.</p>
           <h3>Kompetensi Utama</h3>
           <ul>
             <li>Pemasaran digital, penulisan iklan yang jelas, dan pengelolaan toko daring</li>
             <li>Pencatatan kas, penyusunan laporan keuangan, dan pengenalan pajak</li>
             <li>Dasar akad jual beli syariah serta pelayanan lembaga keuangan mikro</li>
+            <li>Pembacaan data penjualan dan pelayanan pelanggan secara berkala</li>
           </ul>
-          <p class="prospect"><strong>Prospek:</strong> Staf Pemasaran Digital, Staf Pembukuan, Admin Toko Daring, Teller Lembaga Keuangan Syariah, atau Wirausaha Mandiri.</p>
+          <p class="card-info-line"><strong>Contoh Proyek Akhir:</strong> Pengelolaan Toko Daring Produk Siswa, Pembukuan BMT Mini, dan Rencana Usaha Halal.</p>
+          <div class="chip-list" aria-label="Tools dan sertifikasi BDAS">
+            <span class="chip">Digital Ads</span>
+            <span class="chip">E-Commerce</span>
+            <span class="chip">Akuntansi Syariah</span>
+            <span class="chip">Excel/MYOB</span>
+            <span class="chip">SEO Dasar</span>
+            <span class="chip">Sertifikasi BNSP</span>
+          </div>
+          <p class="program-prospect"><strong>Prospek:</strong> Staf Pemasaran Digital, Staf Pembukuan, Admin Toko Daring, Teller Lembaga Keuangan Syariah, atau Wirausaha Mandiri.</p>
+          <div class="card-actions">
+            <button class="detail-btn" type="button" data-program="bdas">Lihat Silabus &amp; Lab</button>
+            <a class="program-link" href="pendaftaran.html">Daftar Jurusan Ini <span class="arrow">→</span></a>
+          </div>
         </article>
-        <article class="card">
-          <div class="image-placeholder">[Foto Mini Hotel · Layanan & Wisata Halal]</div>
-          <span class="badge">PPH · Akreditasi A · 3 Tahun</span>
+
+        <article class="card program-card" data-category="bisnis">
+          <div class="program-visual">
+            <div class="image-placeholder">[Ilustrasi Mini Hotel · Layanan & Wisata Halal]</div>
+          </div>
+          <div class="program-meta">
+            <span class="badge badge-code">PPH</span>
+            <span class="badge">Akreditasi A</span>
+            <span class="badge">3 Tahun</span>
+          </div>
           <h2>Perhotelan &amp; Pariwisata Halal (PPH)</h2>
+          <div class="card-metrics">
+            <span class="metric-pill">Kuota: 36 Siswa · 1 Rombel</span>
+            <span class="metric-pill">22 JP Praktik/Mgg</span>
+          </div>
           <p>Siswa berlatih melayani tamu dengan ramah, santun, dan cekatan sesuai standar perhotelan serta tata kelola wisata ramah muslim, termasuk pencatatan reservasi dan penyusunan jadwal perjalanan.</p>
+          <p class="card-info-line"><strong>Ketua Program:</strong> Ibu Dewi Kartika, S.Par.</p>
           <h3>Kompetensi Utama</h3>
           <ul>
             <li>Pelayanan meja depan (Front Office), reservasi kamar, dan penerimaan tamu</li>
             <li>Penataan kamar (Housekeeping) dan kebersihan fasilitas sesuai standar halal</li>
             <li>Penyusunan jadwal wisata edukasi, pemesanan tiket, dan pemanduan tamu</li>
+            <li>Percakapan pelayanan tamu menggunakan Bahasa Inggris dan Bahasa Arab</li>
           </ul>
-          <p class="prospect"><strong>Prospek:</strong> Resepsionis Hotel, Staf Layanan Tamu, Perencana Wisata Halal, Staf Biro Perjalanan, atau kuliah jurusan Pariwisata.</p>
+          <p class="card-info-line"><strong>Contoh Proyek Akhir:</strong> Simulasi Pendaftaran Tamu Hotel, Paket Wisata Halal 3H2M, dan Penyelenggaraan Acara Sekolah.</p>
+          <div class="chip-list" aria-label="Tools dan sertifikasi PPH">
+            <span class="chip">Front Office</span>
+            <span class="chip">Housekeeping</span>
+            <span class="chip">Tour Planning</span>
+            <span class="chip">Hospitality Halal</span>
+            <span class="chip">English &amp; Arabic</span>
+            <span class="chip">Sertifikasi BNSP</span>
+          </div>
+          <p class="program-prospect"><strong>Prospek:</strong> Resepsionis Hotel, Staf Layanan Tamu, Perencana Wisata Halal, Staf Biro Perjalanan, atau kuliah jurusan Pariwisata.</p>
+          <div class="card-actions">
+            <button class="detail-btn" type="button" data-program="pph">Lihat Silabus &amp; Lab</button>
+            <a class="program-link" href="pendaftaran.html">Daftar Jurusan Ini <span class="arrow">→</span></a>
+          </div>
         </article>
       </div>
     </section>
+
+    <section id="perbandingan" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Perbandingan Cepat</p>
+            <h2>Ringkasan 6 Program Keahlian</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Program Keahlian</th>
+                <th>Fokus Utama</th>
+                <th>Kuota / Tahun</th>
+                <th>Praktik / Mgg</th>
+                <th>Durasi PKL</th>
+                <th>Sertifikasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rekayasa Perangkat Lunak (RPL)</strong></td>
+                <td>Web, aplikasi mobile, basis data, dan kolaborasi kode</td>
+                <td>72 Siswa (2 Rombel)</td>
+                <td>24 JP</td>
+                <td>6 Bulan (Kelas XI)</td>
+                <td>LSP / BNSP Programmer Junior</td>
+              </tr>
+              <tr>
+                <td><strong>Teknik Komputer &amp; Jaringan (TKJ)</strong></td>
+                <td>Routing MikroTik/Cisco, Linux server, fiber optik, keamanan siber</td>
+                <td>72 Siswa (2 Rombel)</td>
+                <td>24 JP</td>
+                <td>6 Bulan (Kelas XI)</td>
+                <td>MTCNA &amp; BNSP Teknisi Jaringan</td>
+              </tr>
+              <tr>
+                <td><strong>Desain Komunikasi Visual (DKV)</strong></td>
+                <td>Desain grafis, branding, ilustrasi, dan fotografi produk</td>
+                <td>72 Siswa (2 Rombel)</td>
+                <td>22 JP</td>
+                <td>6 Bulan (Kelas XI)</td>
+                <td>LSP / BNSP Desain Grafis Muda</td>
+              </tr>
+              <tr>
+                <td><strong>Broadcasting &amp; Produksi Film (BCF)</strong></td>
+                <td>Sinematografi, tata kamera, audio mixing, dan live streaming</td>
+                <td>36 Siswa (1 Rombel)</td>
+                <td>24 JP</td>
+                <td>6 Bulan (Kelas XI)</td>
+                <td>LSP / BNSP Video Editor &amp; Kamera</td>
+              </tr>
+              <tr>
+                <td><strong>Bisnis Digital &amp; Akuntansi Syariah (BDAS)</strong></td>
+                <td>Pemasaran digital, e-commerce, dan pembukuan syariah</td>
+                <td>72 Siswa (2 Rombel)</td>
+                <td>20 JP</td>
+                <td>6 Bulan (Kelas XI)</td>
+                <td>LSP / BNSP Akuntansi &amp; Pemasaran</td>
+              </tr>
+              <tr>
+                <td><strong>Perhotelan &amp; Pariwisata Halal (PPH)</strong></td>
+                <td>Front office, housekeeping, tour planning, dan hospitality halal</td>
+                <td>36 Siswa (1 Rombel)</td>
+                <td>22 JP</td>
+                <td>6 Bulan (Kelas XI)</td>
+                <td>LSP / BNSP Perhotelan &amp; Pemandu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="fasilitas" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Sarana Praktik</p>
+          <h2>Fasilitas &amp; 12 Ruang Praktik Sekolah</h2>
+          <p class="section-subtitle">Setiap jurusan memiliki laboratorium dan studio masing-masing agar siswa terbiasa memakai perangkat kerja nyata sejak kelas X.</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="card facility-card">
+          <div class="image-placeholder">[Foto Lab Pemrograman & Cloud]</div>
+          <div class="facility-top">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M8 20h8M12 16v4"></path>
+              </svg>
+            </div>
+            <span class="facility-meta">2 Ruang · 72 Unit PC</span>
+          </div>
+          <h3>Lab Pemrograman &amp; Cloud</h3>
+          <ul>
+            <li>72 PC Core i7, RAM 16 GB, SSD NVMe &amp; Dual Monitor</li>
+            <li>Server lokal Proxmox untuk praktik deploy &amp; Git server</li>
+            <li>Koneksi fiber optik simetris 300 Mbps per lab</li>
+          </ul>
+        </article>
+
+        <article class="card facility-card">
+          <div class="image-placeholder">[Foto Lab Jaringan MikroTik & Cisco]</div>
+          <div class="facility-top">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="6" rx="1.5"></rect>
+                <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
+                <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"></path>
+              </svg>
+            </div>
+            <span class="facility-meta">2 Ruang · 24 Rack Jaringan</span>
+          </div>
+          <h3>Lab Jaringan MikroTik &amp; Cisco</h3>
+          <ul>
+            <li>24 rack praktik RouterBoard MikroTik &amp; Switch Manageable</li>
+            <li>4 unit Fusion Splicer &amp; OTDR untuk praktikum fiber optik</li>
+            <li>Meja perakitan hardware, Crimping Tool, &amp; server Linux</li>
+          </ul>
+        </article>
+
+        <article class="card facility-card">
+          <div class="image-placeholder">[Foto Studio Desain Grafis & Fotografi]</div>
+          <div class="facility-top">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+              </svg>
+            </div>
+            <span class="facility-meta">2 Ruang · 36 Workstation</span>
+          </div>
+          <h3>Studio Desain Grafis &amp; Fotografi</h3>
+          <ul>
+            <li>36 iMac/Workstation layar kalibrasi warna + Pen Display</li>
+            <li>Area mini foto produk lengkap dengan 6 set Softbox Lighting</li>
+            <li>Printer format besar, mesin cutting stiker, &amp; cetak kemasan</li>
+          </ul>
+        </article>
+
+        <article class="card facility-card">
+          <div class="image-placeholder">[Foto Studio Broadcast, Film & Podcast]</div>
+          <div class="facility-top">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+              </svg>
+            </div>
+            <span class="facility-meta">2 Ruang · Kedap Suara</span>
+          </div>
+          <h3>Studio Broadcast, Film &amp; Podcast</h3>
+          <ul>
+            <li>6 kamera Mirrorless &amp; Cinema 4K beserta gimbal stabilizer</li>
+            <li>Ruang Green Screen, Mixer Audio 16-Channel, &amp; 4 mic podcast</li>
+            <li>Control room dengan Live Video Switcher multi-kamera</li>
+          </ul>
+        </article>
+
+        <article class="card facility-card">
+          <div class="image-placeholder">[Foto Mini Bank Syariah & Bisnis Center]</div>
+          <div class="facility-top">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18M4 10h16M5 6l7-3 7 3M6 10v8M10 10v8M14 10v8M18 10v8"></path>
+              </svg>
+            </div>
+            <span class="facility-meta">2 Ruang · 4 Loket Simulasi</span>
+          </div>
+          <h3>Mini Bank Syariah &amp; Bisnis Center</h3>
+          <ul>
+            <li>4 loket teller &amp; customer service simulasi BMT Syariah</li>
+            <li>36 PC dengan aplikasi pembukuan akuntansi &amp; e-faktur</li>
+            <li>Studio live commerce untuk praktik jualan online &amp; foto katalog</li>
+          </ul>
+        </article>
+
+        <article class="card facility-card">
+          <div class="image-placeholder">[Foto Mini Hotel & Ruang Simulasi Tour]</div>
+          <div class="facility-top">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"></path>
+                <path d="M1 21h22M9 21v-5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5"></path>
+                <path d="M8 9h2M14 9h2M8 12h2M14 12h2"></path>
+              </svg>
+            </div>
+            <span class="facility-meta">2 Ruang · Standar Bintang 4</span>
+          </div>
+          <h3>Mini Hotel &amp; Ruang Simulasi Tour</h3>
+          <ul>
+            <li>Meja resepsionis Front Office lengkap dengan software PMS reservasi</li>
+            <li>2 kamar praktik Housekeeping berstandar hotel syariah bintang 4</li>
+            <li>Biro perjalanan mini untuk simulasi ticketing &amp; paket wisata halal</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Alur Belajar</p>
+            <h2>Tahapan Belajar 4 Langkah (Kelas X – Lulus)</h2>
+            <p class="section-subtitle">Pelajaran umum madrasah, praktik bengkel kerja, magang di perusahaan, hingga persiapan lulus disusun bertahap agar siswa siap bekerja maupun kuliah.</p>
+          </div>
+        </div>
+        <div class="roadmap-grid">
+          <article class="card step-card">
+            <span class="step-number">01</span>
+            <h3>Kelas X: Dasar Jurusan &amp; Adab</h3>
+            <p>Pembiasaan sikap jujur, disiplin, dan kerja sama, pengenalan alat praktik dari dasar, serta pengerjaan 2 proyek kelompok kecil.</p>
+            <span class="step-stat">720+ JP Dasar Praktik</span>
+          </article>
+          <article class="card step-card">
+            <span class="step-number">02</span>
+            <h3>Kelas XI: Proyek Nyata &amp; PKL 6 Bulan</h3>
+            <p>Pendalaman materi kejuruan yang diikuti Praktik Kerja Lapangan (PKL) secara langsung di kantor mitra, studio, atau lembaga syariah.</p>
+            <span class="step-stat">6 Bulan PKL Penuh</span>
+          </article>
+          <article class="card step-card">
+            <span class="step-number">03</span>
+            <h3>Kelas XII: Uji Kompetensi &amp; Portofolio</h3>
+            <p>Penyelesaian karya akhir, ujian praktik bersama penguji eksternal BNSP secara objektif, serta persiapan berkas lamaran atau seleksi kuliah.</p>
+            <span class="step-stat">3+ Karya Portofolio &amp; BNSP</span>
+          </article>
+          <article class="card step-card">
+            <span class="step-number">04</span>
+            <h3>Setelah Lulus: BKK &amp; Jalur Kuliah</h3>
+            <p>Pendampingan informasi lowongan melalui Bursa Kerja Khusus (BKK), pembinaan usaha mandiri, serta bimbingan masuk PTN dan PTKIN.</p>
+            <span class="step-stat">35+ Mitra Penyaluran</span>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div id="program-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-code" class="badge badge-code">RPL</span>
+          <h3 id="modal-title">Rekayasa Perangkat Lunak (RPL)</h3>
+          <p id="modal-kaprog" class="modal-meta">Ketua Program: Ust. Ahmad Fauzi, S.Kom., M.T.</p>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Tutup detail jurusan">×</button>
+      </div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div class="modal-grid">
+        <div class="modal-box">
+          <h4>Kurikulum Produktif (Kelas X – XII)</h4>
+          <ul id="modal-curriculum"></ul>
+        </div>
+        <div class="modal-box">
+          <h4>Inventaris &amp; Fasilitas Lab</h4>
+          <ul id="modal-lab"></ul>
+        </div>
+      </div>
+      <div class="modal-box" style="margin-bottom: 1rem;">
+        <h4>3 Contoh Proyek Akhir Siswa</h4>
+        <ul id="modal-projects"></ul>
+      </div>
+      <div class="modal-footer">
+        <span id="modal-stats" class="badge">Kuota: 72 Siswa · 24 JP Praktik/Mgg</span>
+        <a class="button" href="pendaftaran.html">Daftar Jurusan Ini</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -164,5 +1092,213 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="js/script.js"></script>
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const programCards = document.querySelectorAll('.program-card');
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+
+        programCards.forEach((card) => {
+          const isMatch = selected === 'all' || card.dataset.category === selected;
+          card.hidden = !isMatch;
+          card.classList.remove('is-entering');
+          if (isMatch) {
+            if (typeof gsap !== 'undefined') {
+              gsap.set(card, { opacity: 1, clearProps: 'transform' });
+            }
+                      }
+        });
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      });
+    });
+
+    const programDetails = {
+      rpl: {
+        code: 'RPL',
+        title: 'Rekayasa Perangkat Lunak (RPL)',
+        kaprog: 'Ketua Program: Ust. Ahmad Fauzi, S.Kom., M.T.',
+        stats: 'Kuota: 72 Siswa · 24 JP Praktik/Mgg · Akreditasi A',
+        desc: 'Jurusan ini melatih siswa membuat aplikasi web, aplikasi ponsel, dan layanan backend dari nol sampai siap dipakai, lengkap dengan kebiasaan kerja tim memakai Git dan pengujian kode.',
+        curriculum: [
+          '<strong>Kelas X:</strong> Logika pemrograman, HTML5/CSS3 responsif, JavaScript dasar, dan penggunaan Git/GitHub.',
+          '<strong>Kelas XI:</strong> Pembuatan antarmuka web, backend serta REST API, basis data SQL/NoSQL, dan PKL 6 bulan.',
+          '<strong>Kelas XII:</strong> Aplikasi ponsel lintas platform, pengujian bug, pemasangan ke server, dan UKK BNSP.'
+        ],
+        lab: [
+          '2 Lab Pemrograman berisi total 72 PC Core i7 / RAM 16 GB',
+          'Layar ganda dan sambungan internet fiber optik 300 Mbps',
+          'Server lokal Proxmox untuk latihan memasang aplikasi siswa'
+        ],
+        projects: [
+          'Sistem Presensi QR Code untuk Pencatatan Kehadiran Siswa',
+          'Aplikasi Kasir dan Stok Barang Kantin Halal Berbasis Web',
+          'Portal Pendaftaran Siswa Baru (PPDB) dan Pengumuman Hasil Seleksi'
+        ]
+      },
+      tkj: {
+        code: 'TKJ',
+        title: 'Teknik Komputer & Jaringan (TKJ)',
+        kaprog: 'Ketua Program: Bapak Bagus Santoso, S.T.',
+        stats: 'Kuota: 72 Siswa · 24 JP Praktik/Mgg · Akreditasi A',
+        desc: 'Di jurusan TKJ, siswa praktik merakit komputer, menyusun jaringan kabel dan nirkabel, mengelola server Linux, menyambung fiber optik, serta memeriksa keamanan jaringan secara langsung.',
+        curriculum: [
+          '<strong>Kelas X:</strong> Perakitan PC, sistem operasi Linux, dasar jaringan LAN, dan pemasangan konektor kabel.',
+          '<strong>Kelas XI:</strong> Pengaturan router MikroTik dan Cisco, VLAN, pengelolaan server, serta PKL 6 bulan.',
+          '<strong>Kelas XII:</strong> Penyambungan kabel fiber optik (FTTH), keamanan jaringan dasar, dan ujian sertifikasi MTCNA.'
+        ],
+        lab: [
+          '2 Lab Jaringan dengan 24 Rack RouterBoard MikroTik & Switch Manageable',
+          '4 set alat Fusion Splicer, OTDR, dan perkakas fiber optik',
+          'Server Linux untuk latihan virtualisasi serta meja bongkar-pasang PC'
+        ],
+        projects: [
+          'Pengaturan Jaringan Wi-Fi Sekolah Multi-VLAN dengan Pembagian Bandwidth',
+          'Pembangunan Server Ujian Lokal dan Bank Materi Belajar Offline',
+          'Papan Pantau Kondisi Server dan Jaringan Memakai Grafana'
+        ]
+      },
+      dkv: {
+        code: 'DKV',
+        title: 'Desain Komunikasi Visual (DKV)',
+        kaprog: 'Ketua Program: Ibu Nadia Rahmawati, S.Ds.',
+        stats: 'Kuota: 72 Siswa · 22 JP Praktik/Mgg · Akreditasi A',
+        desc: 'Siswa DKV belajar menyusun pesan visual yang rapi, jujur informasinya, dan menarik—mulai dari sketsa, tipografi, gambar vektor, foto produk, hingga desain kemasan.',
+        curriculum: [
+          '<strong>Kelas X:</strong> Dasar komposisi rupa, sketsa tangan, tata huruf (tipografi), dan gambar vektor.',
+          '<strong>Kelas XI:</strong> Perancangan identitas merek, foto produk, desain antarmuka di Figma, dan PKL 6 bulan.',
+          '<strong>Kelas XII:</strong> Desain kemasan cetak, grafis gerak dasar, penyusunan portofolio, dan UKK BNSP.'
+        ],
+        lab: [
+          '2 Studio Desain Grafis berisi 36 workstation layar terkalibrasi + Pen Display',
+          'Pojok foto produk lengkap dengan 6 set lampu softbox dan latar polos',
+          'Printer ukuran besar, mesin potong stiker, serta alat contoh kemasan'
+        ],
+        projects: [
+          'Pembaruan Logo dan Kemasan Produk UMKM Makanan Halal',
+          'Buku Saku Bergambar dan Infografis Panduan Ibadah Siswa',
+          'Paket Poster Digital dan Konten Media Sosial Kegiatan Tahunan Sekolah'
+        ]
+      },
+      bcf: {
+        code: 'BCF',
+        title: 'Broadcasting & Produksi Film (BCF)',
+        kaprog: 'Ketua Program: Bapak Dimas Prasetyo, S.Sn.',
+        stats: 'Kuota: 36 Siswa · 24 JP Praktik/Mgg · Akreditasi A',
+        desc: 'Jurusan BCF melatih siswa mengerjakan produksi audio-visual secara utuh dari penulisan naskah, pengambilan gambar, penataan cahaya dan suara, hingga penyuntingan dan siaran langsung.',
+        curriculum: [
+          '<strong>Kelas X:</strong> Dasar fotografi dan videografi, komposisi gambar, serta penulisan naskah pendek.',
+          '<strong>Kelas XI:</strong> Tata kamera studio, pencahayaan, perekaman suara, editing video, dan PKL 6 bulan.',
+          '<strong>Kelas XII:</strong> Pembuatan film pendek dan dokumenter, siaran langsung multi-kamera, dan UKK BNSP.'
+        ],
+        lab: [
+          '2 Studio Siaran kedap suara lengkap dengan Green Screen dan ruang kendali',
+          '6 unit kamera mirrorless/cinema 4K, tripod, dan gimbal penstabil gambar',
+          'Mixer audio 16 saluran, 4 mikrofon siniar, dan alat pindah kamera siaran langsung'
+        ],
+        projects: [
+          'Film Pendek Edukasi Remaja Berdurasi 15 Menit',
+          'Film Dokumenter Sejarah dan Kegiatan Sehari-hari Madrasah',
+          'Siaran Langsung Multi-Kamera Acara Wisuda dan Seminar Sekolah'
+        ]
+      },
+      bdas: {
+        code: 'BDAS',
+        title: 'Bisnis Digital & Akuntansi Syariah (BDAS)',
+        kaprog: 'Ketua Program: Ibu Siti Aminah, S.E., M.Ak.',
+        stats: 'Kuota: 72 Siswa · 20 JP Praktik/Mgg · Akreditasi A',
+        desc: 'Siswa BDAS dilatih menjalankan pemasaran daring secara jujur tanpa melebih-lebihkan produk sekaligus mencatat laporan keuangan tertib sesuai aturan akuntansi dan akad syariah.',
+        curriculum: [
+          '<strong>Kelas X:</strong> Dasar ekonomi syariah, persamaan akuntansi, dan penulisan deskripsi produk yang jelas.',
+          '<strong>Kelas XI:</strong> Aplikasi akuntansi MYOB/Excel, pengelolaan toko daring, iklan digital, dan PKL 6 bulan.',
+          '<strong>Kelas XII:</strong> Pelaporan pajak dasar, pemeriksaan pembukuan lembaga mikro syariah, dan UKK BNSP.'
+        ],
+        lab: [
+          '2 Ruang Praktik Mini Bank Syariah dengan 4 loket teller dan layanan nasabah',
+          '36 PC dengan program pembukuan akuntansi serta simulasi faktur pajak',
+          'Ruang bisnis siswa dan studio siaran jualan daring'
+        ],
+        projects: [
+          'Pengelolaan Toko Daring Produk Karya Siswa dengan Laporan Stok Tertib',
+          'Penyusunan Laporan Kas Bulanan Mini Bank Syariah Sekolah',
+          'Rencana Usaha (Business Plan) Produk Kuliner dan Busana Halal'
+        ]
+      },
+      pph: {
+        code: 'PPH',
+        title: 'Perhotelan & Pariwisata Halal (PPH)',
+        kaprog: 'Ketua Program: Ibu Dewi Kartika, S.Par.',
+        stats: 'Kuota: 36 Siswa · 22 JP Praktik/Mgg · Akreditasi A',
+        desc: 'Jurusan ini membiasakan siswa melayani tamu dengan sopan, jujur, dan tanggap dalam tata kelola perhotelan serta biro wisata ramah muslim, termasuk percakapan dua bahasa asing.',
+        curriculum: [
+          '<strong>Kelas X:</strong> Pengenalan wisata halal, kerapian penampilan dan etika pelayanan, serta Bahasa Inggris dan Arab dasar.',
+          '<strong>Kelas XI:</strong> Praktik Front Office, Housekeeping, pemesanan tiket perjalanan, dan PKL 6 bulan.',
+          '<strong>Kelas XII:</strong> Pengelolaan acara resmi, praktik memandu rombongan wisata, dan UKK BNSP.'
+        ],
+        lab: [
+          '2 Ruang Praktik Mini Hotel lengkap dengan meja resepsionis dan sistem reservasi PMS',
+          '2 kamar latihan Housekeeping sesuai standar kebersihan hotel syariah bintang 4',
+          'Ruang simulasi biro perjalanan wisata halal serta peralatan presentasi jadwal tur'
+        ],
+        projects: [
+          'Simulasi Penerimaan Tamu Hotel dan Penanganan Pertanyaan Tamu Dua Bahasa',
+          'Penyusunan Rencana Perjalanan Wisata Halal dan Eduwisata 3 Hari 2 Malam',
+          'Pengaturan Acara Pameran Karya dan Jamuan Tamu Sekolah'
+        ]
+      }
+    };
+
+    const modal = document.getElementById('program-modal');
+    const modalCloseBtn = document.getElementById('modal-close');
+    const modalCode = document.getElementById('modal-code');
+    const modalTitle = document.getElementById('modal-title');
+    const modalKaprog = document.getElementById('modal-kaprog');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalCurriculum = document.getElementById('modal-curriculum');
+    const modalLab = document.getElementById('modal-lab');
+    const modalProjects = document.getElementById('modal-projects');
+    const modalStats = document.getElementById('modal-stats');
+    let lastFocusedButton = null;
+
+    function openProgramModal(key, triggerBtn) {
+      const data = programDetails[key];
+      if (!data) return;
+      lastFocusedButton = triggerBtn || null;
+      modalCode.textContent = data.code;
+      modalTitle.textContent = data.title;
+      modalKaprog.textContent = data.kaprog;
+      modalDesc.textContent = data.desc;
+      modalStats.textContent = data.stats;
+      modalCurriculum.innerHTML = data.curriculum.map((item) => `<li>${item}</li>`).join('');
+      modalLab.innerHTML = data.lab.map((item) => `<li>${item}</li>`).join('');
+      modalProjects.innerHTML = data.projects.map((item) => `<li>${item}</li>`).join('');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
+    }
+
+    function closeProgramModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocusedButton) lastFocusedButton.focus();
+    }
+
+    document.querySelectorAll('.detail-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openProgramModal(btn.dataset.program, btn));
+    });
+
+    modalCloseBtn.addEventListener('click', closeProgramModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeProgramModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) closeProgramModal();
+    });
+  </script>
 </body>
 </html>
